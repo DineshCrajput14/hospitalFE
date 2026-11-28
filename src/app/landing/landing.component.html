@@ -1,0 +1,779 @@
+<div class="pms-landing">
+  <header class="pms-header">
+    <div class="pms-nav-container">
+      <a
+        class="pms-brand"
+        [routerLink]="['/home']"
+        (click)="scrollToTop($event)"
+      >
+        <div class="pms-brand-emblem">
+          <svg
+            class="lab-brand-svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M9 3h6M10 3v6.2l-5.3 8.1A2.4 2.4 0 0 0 6.7 21h10.6a2.4 2.4 0 0 0 2-3.7L14 9.2V3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M7.5 15h9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div class="pms-brand-info">
+          <span class="pms-brand-title">
+            <strong>LAB DIAGNOSTICS</strong>
+          </span>
+          <span class="pms-brand-subtitle">
+            DIAGNOSTIC LABORATORY
+          </span>
+        </div>
+      </a>
+
+      <nav class="pms-nav-menu d-none d-lg-flex" aria-label="Main Navigation">
+        <a
+          [routerLink]="['/home']"
+          class="pms-nav-item active"
+          (click)="scrollToTop($event)"
+          ><i class="fas fa-home"></i> Home</a
+        >
+
+        <a (click)="scrollToSection('capabilities')" class="pms-nav-item"
+          ><i class="fas fa-layer-group"></i> Capabilities</a
+        >
+
+        <a (click)="scrollToSection('services')" class="pms-nav-item"
+          ><i class="fas fa-vials"></i> Laboratory Services</a
+        >
+
+        <a (click)="scrollToSection('about')" class="pms-nav-item"
+          ><i class="fas fa-info-circle"></i> About Laboratory</a
+        >
+
+        <a (click)="scrollToSection('contact')" class="pms-nav-item"
+          ><i class="fas fa-envelope"></i> Contact</a
+        >
+      </nav>
+
+      <div class="pms-nav-actions d-none d-md-flex">
+        <a [routerLink]="['/login']" class="pms-btn-signin">
+          <i class="fas fa-lock me-2"></i>
+          <span>Sign In</span>
+        </a>
+      </div>
+
+      <button
+        class="pms-mobile-btn d-lg-none"
+        (click)="isMobileMenuOpen = !isMobileMenuOpen"
+        aria-label="Toggle navigation menu"
+      >
+        <i
+          class="fas"
+          [ngClass]="isMobileMenuOpen ? 'fa-times' : 'fa-bars'"
+        ></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="pms-mobile-drawer d-lg-none" *ngIf="isMobileMenuOpen">
+      <a
+        [routerLink]="['/home']"
+        class="pms-drawer-link"
+        (click)="scrollToTop($event); isMobileMenuOpen = false"
+      >
+        <i class="fas fa-home me-2"></i> Home
+      </a>
+
+      <a
+        class="pms-drawer-link"
+        (click)="scrollToSection('capabilities'); isMobileMenuOpen = false"
+      >
+        <i class="fas fa-flask me-2"></i> Capabilities
+      </a>
+
+      <a
+        class="pms-drawer-link"
+        (click)="scrollToSection('services'); isMobileMenuOpen = false"
+      >
+        <i class="fas fa-vials me-2"></i> Laboratory Services
+      </a>
+
+      <a
+        class="pms-drawer-link"
+        (click)="scrollToSection('about'); isMobileMenuOpen = false"
+      >
+        <i class="fas fa-hospital me-2"></i> About Laboratory
+      </a>
+
+      <a
+        class="pms-drawer-link"
+        (click)="scrollToSection('contact'); isMobileMenuOpen = false"
+      >
+        <i class="fas fa-envelope me-2"></i> Contact
+      </a>
+
+      <a
+        [routerLink]="['/login']"
+        class="pms-drawer-link highlight"
+        (click)="isMobileMenuOpen = false"
+      >
+        <i class="fas fa-sign-in-alt me-2"></i>
+        Access Laboratory Portal
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="pms-hero" id="home">
+      <div class="pms-hero-bg-overlay"></div>
+
+      <div class="pms-container">
+        <div class="pms-hero-grid">
+          <div class="pms-hero-lead">
+            <div class="pms-lead-badge">
+              <span class="pms-pulse-point"></span>
+              <span class="pms-badge-label"
+                >DIAGNOSTIC LABORATORY • DIGITAL WORKFLOW</span
+              >
+            </div>
+
+            <h1 class="pms-hero-headline">
+              Precision Diagnostics
+              <span class="pms-hero-accent"
+                >Smarter Laboratory Management.</span
+              >
+            </h1>
+
+            <p class="pms-hero-desc">
+              An integrated Laboratory Management System for patient
+              registration, test configuration, result management, and
+              professional reporting— organized in one streamlined platform.
+            </p>
+
+            <ul class="pms-lead-features">
+              <li>
+                <i class="fas fa-check-circle"></i><span>Patient Records</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i
+                ><span>Test & Result Workflows</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i
+                ><span>Clear Diagnostic Reports</span>
+              </li>
+            </ul>
+
+            <div class="pms-hero-cta">
+              <a [routerLink]="['/login']" class="pms-hero-primary-btn"
+                ><i class="fas fa-lock"></i> Access Lab Portal</a
+              >
+              <a
+                (click)="scrollToSection('capabilities')"
+                class="pms-hero-secondary-btn"
+                >Explore Platform <i class="fas fa-arrow-down"></i
+              ></a>
+            </div>
+          </div>
+
+          <div
+            class="pms-hero-visual"
+            aria-label="Laboratory management overview"
+          >
+            <div class="pms-visual-topline">
+              <span class="pms-visual-dot"></span> LAB OPERATIONS OVERVIEW
+            </div>
+            <div class="pms-visual-main-icon"><i class="fas fa-flask"></i></div>
+            <div class="pms-visual-title">Laboratory Diagnostics</div>
+            <div class="pms-visual-subtitle">
+              Integrated patient testing & reporting
+            </div>
+            <div class="pms-visual-stats">
+              <div class="pms-visual-stat">
+                <i class="fas fa-user-plus"></i><span>Patient</span
+                ><strong>Registration</strong>
+              </div>
+              <div class="pms-visual-stat">
+                <i class="fas fa-vials"></i><span>Laboratory</span
+                ><strong>Investigations</strong>
+              </div>
+              <div class="pms-visual-stat">
+                <i class="fas fa-file-medical-alt"></i><span>Results</span
+                ><strong>Reporting</strong>
+              </div>
+            </div>
+            <div class="pms-visual-foot">
+              <i class="fas fa-shield-alt"></i> Organized • Accurate •
+              Integrated
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="pms-hero-scroll-hint"
+        (click)="scrollToSection('capabilities')"
+      >
+        <span>Explore Laboratory Platform</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="pms-section pms-section-dark" id="capabilities">
+      <div class="pms-container">
+        <header class="pms-section-header">
+          <span class="pms-section-tag">
+            CORE LABORATORY CAPABILITIES
+          </span>
+
+          <h2 class="pms-section-title">
+            Designed For Modern
+            <span class="pms-text-gradient">
+              Diagnostic Laboratories
+            </span>
+          </h2>
+
+          <p class="pms-section-desc">
+            An integrated laboratory platform for managing patients, tests,
+            laboratory workflows, results, and reports with accuracy and
+            operational efficiency.
+          </p>
+        </header>
+
+        <div class="pms-capabilities-grid">
+          <!-- Patient Management -->
+          <article class="pms-capability-card">
+            <div class="pms-card-top">
+              <div class="pms-card-icon icon-blue">
+                <i class="fas fa-user-injured"></i>
+              </div>
+
+              <span class="pms-card-category">
+                PATIENT MANAGEMENT
+              </span>
+            </div>
+
+            <h3 class="pms-card-title">
+              Patient Registration & Records
+            </h3>
+
+            <p class="pms-card-summary">
+              Maintain organized patient information, registration records,
+              demographic details, doctor references, and laboratory history.
+            </p>
+
+            <ul class="pms-card-points">
+              <li>
+                <i class="fas fa-check"></i>
+                Patient registration and unique records
+              </li>
+
+              <li>
+                <i class="fas fa-check"></i>
+                Patient history and previous investigations
+              </li>
+
+              <li>
+                <i class="fas fa-check"></i>
+                Doctor reference and patient details
+              </li>
+            </ul>
+          </article>
+
+          <!-- Test Management -->
+          <article class="pms-capability-card">
+            <div class="pms-card-top">
+              <div class="pms-card-icon icon-purple">
+                <i class="fas fa-vials"></i>
+              </div>
+
+              <span class="pms-card-category">
+                TEST MANAGEMENT
+              </span>
+            </div>
+
+            <h3 class="pms-card-title">
+              Laboratory Test Configuration
+            </h3>
+
+            <p class="pms-card-summary">
+              Organize laboratory investigations into test groups and maintain
+              test names, reference ranges, units, and reporting configurations.
+            </p>
+
+            <ul class="pms-card-points">
+              <li>
+                <i class="fas fa-check"></i>
+                Test Groups and Test Master
+              </li>
+
+              <li>
+                <i class="fas fa-check"></i>
+                Male and female reference ranges
+              </li>
+
+              <li>
+                <i class="fas fa-check"></i>
+                Units, result formatting and test configuration
+              </li>
+            </ul>
+          </article>
+
+          <!-- Lab Workflow -->
+          <article class="pms-capability-card">
+            <div class="pms-card-top">
+              <div class="pms-card-icon icon-emerald">
+                <i class="fas fa-flask"></i>
+              </div>
+
+              <span class="pms-card-category">
+                LABORATORY WORKFLOW
+              </span>
+            </div>
+
+            <h3 class="pms-card-title">
+              Investigation & Result Management
+            </h3>
+
+            <p class="pms-card-summary">
+              Manage laboratory investigations from patient registration through
+              test entry, result review, and final report preparation.
+            </p>
+
+            <ul class="pms-card-points">
+              <li>
+                <i class="fas fa-check"></i>
+                Investigation entry and test selection
+              </li>
+
+              <li>
+                <i class="fas fa-check"></i>
+                Result entry and abnormal value highlighting
+              </li>
+
+              <li>
+                <i class="fas fa-check"></i>
+                Organized test-wise and group-wise results
+              </li>
+            </ul>
+          </article>
+
+          <!-- Reporting -->
+          <article class="pms-capability-card">
+            <div class="pms-card-top">
+              <div class="pms-card-icon icon-amber">
+                <i class="fas fa-file-medical-alt"></i>
+              </div>
+
+              <span class="pms-card-category">
+                DIAGNOSTIC REPORTING
+              </span>
+            </div>
+
+            <h3 class="pms-card-title">
+              Professional Laboratory Reports
+            </h3>
+
+            <p class="pms-card-summary">
+              Generate clear and professionally formatted laboratory reports
+              with patient details, investigation results, reference ranges, and
+              laboratory information.
+            </p>
+
+            <ul class="pms-card-points">
+              <li>
+                <i class="fas fa-check"></i>
+                Print-ready laboratory reports
+              </li>
+
+              <li>
+                <i class="fas fa-check"></i>
+                Abnormal results highlighting
+              </li>
+
+              <li>
+                <i class="fas fa-check"></i>
+                PDF report generation
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LABORATORY SHOWCASE -->
+    <section class="pms-section pms-section-showcase" id="services">
+      <div class="pms-container">
+        <div class="pms-showcase-split">
+          <div class="pms-showcase-imagery">
+            <div class="pms-showcase-frame">
+              <img
+                src="assets/img/lab-testing.jpg"
+                alt="Modern diagnostic laboratory testing equipment"
+                class="pms-showcase-photo"
+              />
+
+              <div class="pms-showcase-scrim"></div>
+
+              <div class="pms-showcase-tag">
+                <i class="fas fa-microscope text-warning me-2"></i>
+                <span>DIAGNOSTIC LABORATORY</span>
+              </div>
+
+              <div class="pms-showcase-details">
+                <h3 class="pms-showcase-asset-name">
+                  Laboratory Diagnostics
+                </h3>
+
+                <p class="pms-showcase-asset-loc">
+                  Integrated patient testing and reporting platform
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pms-showcase-article">
+            <span class="pms-section-tag">
+              LABORATORY OPERATIONS
+            </span>
+
+            <h2 class="pms-showcase-heading">
+              Complete Control Of
+              <span class="pms-text-gradient">
+                Laboratory Workflows
+              </span>
+            </h2>
+
+            <p class="pms-showcase-narrative">
+              A centralized laboratory system brings patient registration, test
+              configuration, investigations, result entry, and reporting
+              together. Designed to simplify daily laboratory operations and
+              maintain organized diagnostic records.
+            </p>
+
+            <div class="pms-prospectus-features">
+              <div class="pms-prospectus-row">
+                <div class="pms-prospectus-icon">
+                  <i class="fas fa-user-plus"></i>
+                </div>
+
+                <div>
+                  <h4 class="pms-prospectus-title">
+                    Patient Registration
+                  </h4>
+
+                  <p class="pms-prospect-text">
+                    Record patient information, registration details, referring
+                    doctors, and investigation requests.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pms-prospectus-row">
+                <div class="pms-prospectus-icon">
+                  <i class="fas fa-vials"></i>
+                </div>
+
+                <div>
+                  <h4 class="pms-prospectus-title">
+                    Organized Investigations
+                  </h4>
+
+                  <p class="pms-prospectus-text">
+                    Configure tests, test groups, normal ranges, units, and
+                    laboratory reporting requirements.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pms-prospectus-row">
+                <div class="pms-prospectus-icon">
+                  <i class="fas fa-file-medical"></i>
+                </div>
+
+                <div>
+                  <h4 class="pms-prospectus-title">
+                    Efficient Report Generation
+                  </h4>
+
+                  <p class="pms-prospectus-text">
+                    Prepare clear reports with investigation results, reference
+                    values, and patient information.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT LABORATORY -->
+    <section class="pms-section pms-section-enterprise" id="about">
+      <div class="pms-container">
+        <div class="pms-enterprise-split">
+          <div class="pms-enterprise-copy">
+            <span class="pms-section-tag">
+              ABOUT OUR LABORATORY PLATFORM
+            </span>
+
+            <h2 class="pms-enterprise-heading">
+              Technology Supporting
+              <span class="pms-text-gradient">
+                Laboratory Excellence
+              </span>
+            </h2>
+
+            <p class="pms-enterprise-lead">
+              A modern Laboratory Management System focused on organized
+              workflows, accurate data management, and efficient diagnostic
+              reporting.
+            </p>
+
+            <p class="pms-enterprise-body">
+              From patient registration to the final laboratory report, the
+              platform provides a centralized environment to manage laboratory
+              information and daily operations.
+            </p>
+
+            <div class="pms-pillars-grid">
+              <div class="pms-pillar-cell">
+                <i class="fas fa-shield-alt text-primary"></i>
+
+                <div>
+                  <h5>Data Management</h5>
+                  <p>Organized patient and laboratory records</p>
+                </div>
+              </div>
+
+              <div class="pms-pillar-cell">
+                <i class="fas fa-cloud text-success"></i>
+
+                <div>
+                  <h5>Digital Workflow</h5>
+                  <p>Integrated laboratory operations</p>
+                </div>
+              </div>
+
+              <div class="pms-pillar-cell">
+                <i class="fas fa-file-medical text-warning"></i>
+
+                <div>
+                  <h5>Reporting</h5>
+                  <p>Clear and professional reports</p>
+                </div>
+              </div>
+
+              <div class="pms-pillar-cell">
+                <i class="fas fa-cogs text-info"></i>
+
+                <div>
+                  <h5>Easy Management</h5>
+                  <p>Efficient day-to-day laboratory workflows</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pms-enterprise-imagery">
+            <div class="pms-executive-card">
+              <img
+                src="assets/img/lab-team.jpg"
+                alt="Laboratory professionals working in a diagnostic laboratory"
+                class="pms-executive-photo"
+              />
+
+              <div class="pms-executive-badge-box">
+                <div class="pms-executive-pill">
+                  <i class="fas fa-award text-warning me-2"></i>
+                  <span>LABORATORY MANAGEMENT SYSTEM</span>
+                </div>
+
+                <p class="pms-executive-address">
+                  <strong>Integrated Diagnostic Platform</strong><br />
+                  Patient Management<br />
+                  Laboratory Investigations<br />
+                  Results & Reporting
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pms-footer" id="contact">
+    <div class="pms-container">
+      <div class="pms-footer-grid">
+        <!-- Brand -->
+        <div class="pms-footer-brand-pane">
+          <div class="pms-footer-logo">
+            <div class="pms-footer-emblem">
+              <i class="fas fa-flask"></i>
+            </div>
+
+            <span> LAB <strong>DIAGNOSTICS</strong> </span>
+          </div>
+
+          <p class="pms-footer-legal-name">
+            Laboratory Management System
+          </p>
+
+          <p class="pms-footer-mission">
+            A complete digital platform for patient registration, laboratory
+            investigations, result management, and professional diagnostic
+            reporting.
+          </p>
+
+          <div class="pms-footer-social">
+            <a href="javascript:void(0)" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="javascript:void(0)" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a href="javascript:void(0)" aria-label="Twitter">
+              <i class="fab fa-twitter"></i>
+            </a>
+
+            <a href="mailto:info@yourlaboratory.com" aria-label="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="pms-footer-nav-pane">
+          <h4 class="pms-footer-heading">
+            Navigation
+          </h4>
+
+          <ul class="pms-footer-menu">
+            <li>
+              <a [routerLink]="['/home']">Home</a>
+            </li>
+
+            <li>
+              <a (click)="scrollToSection('capabilities')">
+                Platform Capabilities
+              </a>
+            </li>
+
+            <li>
+              <a (click)="scrollToSection('services')">
+                Laboratory Services
+              </a>
+            </li>
+
+            <li>
+              <a (click)="scrollToSection('about')">
+                About Laboratory
+              </a>
+            </li>
+
+            <li>
+              <a [routerLink]="['/login']">
+                Login
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Modules -->
+        <div class="pms-footer-nav-pane">
+          <h4 class="pms-footer-heading">
+            Laboratory Modules
+          </h4>
+
+          <ul class="pms-footer-menu">
+            <li>
+              <a [routerLink]="['/login']">
+                Patient Registration
+              </a>
+            </li>
+
+            <li>
+              <a [routerLink]="['/login']">
+                Doctors Management
+              </a>
+            </li>
+
+            <li>
+              <a [routerLink]="['/login']">
+                Test Groups & Test Names
+              </a>
+            </li>
+
+            <li>
+              <a [routerLink]="['/login']">
+                Laboratory Investigations
+              </a>
+            </li>
+
+            <li>
+              <a [routerLink]="['/login']">
+                Diagnostic Reports
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="pms-footer-contact-pane">
+          <h4 class="pms-footer-heading">
+            Laboratory Contact
+          </h4>
+
+          <address class="pms-footer-contact-list">
+            <div class="pms-contact-row">
+              <i class="fas fa-map-marker-alt text-danger"></i>
+
+              <div>
+                <strong>Laboratory Address</strong><br />
+                Your Laboratory Address<br />
+                Your City, Country
+              </div>
+            </div>
+
+            <div class="pms-contact-row">
+              <i class="fas fa-phone-alt text-success"></i>
+
+              <div>
+                <a href="tel:+910000000000">
+                  +91 XXXXX XXXXX
+                </a>
+              </div>
+            </div>
+
+            <div class="pms-contact-row">
+              <i class="fas fa-envelope text-info"></i>
+
+              <div>
+                <a href="mailto:info@yourlaboratory.com">
+                  info@yourlaboratory.com
+                </a>
+              </div>
+            </div>
+          </address>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

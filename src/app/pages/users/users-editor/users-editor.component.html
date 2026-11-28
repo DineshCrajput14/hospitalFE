@@ -1,0 +1,368 @@
+<div class="modal-content">
+  <div class="container-fluid p-0">
+    <form #f="ngForm" autocomplete="off" (ngSubmit)="f.form.valid && save()">
+      <div class="modal-header py-2">
+        <h5 class="modal-title">
+          <i class="fa fa-md fas fa-users pe-1"></i>
+          {{ formState === "EDIT" ? "Edit" : "New" }} User
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          [disabled]="isLoading"
+          (click)="cancel()"
+          aria-hidden="true"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="modal-body pt-2 pb-2">
+        <div class="row" [hidden]="isLoading">
+          <div class="col-sm-6 mb-2">
+            <div class="form-group">
+              <label class="form-label mb-1 required" for="name"
+                >Full Name:</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="name"
+                id="name"
+                [ngClass]="{
+                  'is-invalid':
+                    nameInput.invalid && (f.submitted || nameInput.touched)
+                }"
+                [(ngModel)]="user.name"
+                placeholder="Enter full name"
+                required
+                #nameInput="ngModel"
+                maxlength="255"
+              />
+              <div
+                *ngIf="nameInput.invalid && (f.submitted || nameInput.touched)"
+                class="invalid-feedback text-break"
+              >
+                <div *ngIf="nameInput.errors?.required">
+                  Please enter a valid full name.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-2">
+            <div class="form-group">
+              <label class="form-label mb-1 required" for="email"
+                >Email / Username:</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="email"
+                id="email"
+                autocomplete="off"
+                [ngClass]="{
+                  'is-invalid':
+                    emailInput.invalid && (f.submitted || emailInput.touched)
+                }"
+                [(ngModel)]="user.email"
+                placeholder="Enter email address or username"
+                required
+                #emailInput="ngModel"
+                maxlength="255"
+              />
+              <div
+                *ngIf="
+                  emailInput.invalid && (f.submitted || emailInput.touched)
+                "
+                class="invalid-feedback text-break"
+              >
+                <div *ngIf="emailInput.errors?.required">
+                  Please enter a valid email address or username.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-2">
+            <div class="form-group">
+              <label class="form-label mb-1" for="phone"
+                >Phone / Mobile No:</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                name="phone"
+                id="phone"
+                [(ngModel)]="user.phone"
+                placeholder="Enter phone number"
+                maxlength="20"
+              />
+            </div>
+          </div>
+          <div class="col-sm-6 mb-2">
+            <div class="form-group">
+              <label class="form-label mb-1 required" for="userRoleCode"
+                >User Role:</label
+              >
+              <select
+                class="form-select"
+                name="userRoleCode"
+                id="userRoleCode"
+                [(ngModel)]="user.userRoleCode"
+                (change)="onChangeRole()"
+                [ngClass]="{
+                  'is-invalid':
+                    roleInput.invalid && (f.submitted || roleInput.touched)
+                }"
+                required
+                #roleInput="ngModel"
+              >
+                <option
+                  [ngValue]="roleOption.code"
+                  *ngFor="let roleOption of roles"
+                >
+                  {{ roleOption.name }}
+                </option>
+              </select>
+              <div
+                *ngIf="roleInput.invalid && (f.submitted || roleInput.touched)"
+                class="invalid-feedback text-break"
+              >
+                <div *ngIf="roleInput.errors?.required">
+                  Please select a user role.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-2">
+            <div class="form-group">
+              <label class="form-label mb-1 required" for="password">
+                Password:
+              </label>
+              <div class="input-group">
+                <input
+                  [type]="showPassword ? 'text' : 'password'"
+                  class="form-control"
+                  name="password"
+                  id="password"
+                  autocomplete="new-password"
+                  [ngClass]="{
+                    'is-invalid':
+                      passwordInput.invalid &&
+                      (f.submitted || passwordInput.touched)
+                  }"
+                  [(ngModel)]="user.password"
+                  placeholder="Enter password"
+                  required
+                  minlength="6"
+                  maxlength="50"
+                  #passwordInput="ngModel"
+                />
+                <button
+                  class="btn btn-outline-secondary"
+                  type="button"
+                  (click)="onClickShowPassword()"
+                  [title]="showPassword ? 'Hide password' : 'Show password'"
+                >
+                  <i
+                    class="fas"
+                    [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+                  ></i>
+                </button>
+              </div>
+              <div
+                *ngIf="
+                  passwordInput.invalid &&
+                  (f.submitted || passwordInput.touched)
+                "
+                class="invalid-feedback d-block text-break"
+              >
+                <div *ngIf="passwordInput.errors?.required">
+                  Please enter a password.
+                </div>
+                <div *ngIf="passwordInput.errors?.minlength">
+                  Password must be at least 6 characters.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-2">
+            <div class="form-group">
+              <label class="form-label mb-1 required" for="status"
+                >Account Status:</label
+              >
+              <select
+                class="form-select"
+                name="status"
+                id="status"
+                [(ngModel)]="user.status"
+                [disabled]="user.userRoleCode === 'ADMIN'"
+                required
+              >
+                <option
+                  [ngValue]="statusOption"
+                  *ngFor="let statusOption of statuses"
+                >
+                  {{ statusOption }}
+                </option>
+              </select>
+              <small
+                *ngIf="user.userRoleCode === 'ADMIN'"
+                class="text-muted d-block mt-1"
+              >
+                <i class="fas fa-info-circle me-1"></i>Administrator is always
+                Active
+              </small>
+            </div>
+          </div>
+
+          <div class="col-12 mt-1" *ngIf="user.userRoleCode !== 'ADMIN'">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label mb-0 fw-bold">
+                <i class="fas fa-user-shield me-1 text-primary"></i>Permissions
+              </label>
+              <label
+                class="d-inline-flex align-items-center gap-2 mb-0 fw-semibold"
+                for="selectAllPermissions"
+                style="cursor: pointer; user-select: none;"
+              >
+                <input
+                  type="checkbox"
+                  class="form-check-input m-0"
+                  id="selectAllPermissions"
+                  [checked]="checkAllPermissionsSelected()"
+                  (change)="onSelectAllPermissions($event)"
+                />
+                <span>Select All</span>
+              </label>
+            </div>
+
+            <div
+              class="border rounded"
+              style="max-height: 32vh; overflow-y: auto; overflow-x: hidden;"
+            >
+              <table
+                class="table table-sm table-bordered table-hover mb-0 align-middle"
+                style="table-layout: fixed; width: 100%; font-size: 13px;"
+              >
+                <thead
+                  style="
+                    position: sticky;
+                    top: 0;
+                    z-index: 2;
+                    background-color: #f1f5f9;
+                  "
+                >
+                  <tr>
+                    <th
+                      class="py-2 px-2"
+                      style="width: 28%; background-color: #f1f5f9;"
+                    >
+                      Permission Name
+                    </th>
+                    <th
+                      *ngFor="let activity of activityKeys"
+                      class="text-center py-2 px-1"
+                      style="width: 14.4%; background-color: #f1f5f9;"
+                    >
+                      <label
+                        class="d-inline-flex align-items-center justify-content-center gap-1 m-0"
+                        style="cursor: pointer;"
+                      >
+                        <input
+                          type="checkbox"
+                          class="form-check-input m-0"
+                          [checked]="checkColumnSelected(activity.key)"
+                          (change)="
+                            onChangeColumnPermission(activity.key, $event)
+                          "
+                        />
+                        <span>{{ activity.label }}</span>
+                      </label>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ng-container
+                    *ngFor="let section of visiblePermissionSections"
+                  >
+                    <tr style="background-color: #e2e8f0;">
+                      <td
+                        colspan="6"
+                        class="fw-bold py-1 px-2 text-dark"
+                        style="background-color: #e2e8f0;"
+                      >
+                        {{ section.resource }}
+                      </td>
+                    </tr>
+                    <tr *ngFor="let item of section.items">
+                      <td class="ps-3 py-1 text-truncate">{{ item.name }}</td>
+                      <td
+                        *ngFor="let activity of activityKeys"
+                        class="text-center py-1"
+                      >
+                        <input
+                          *ngIf="item[activity.key] !== undefined"
+                          type="checkbox"
+                          class="form-check-input m-0"
+                          [name]="item.code + '_' + activity.key"
+                          [(ngModel)]="item[activity.key]"
+                          (ngModelChange)="
+                            onChangePermission(item, activity.key)
+                          "
+                        />
+                      </td>
+                    </tr>
+                  </ng-container>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="row" [hidden]="!isLoading">
+          <div class="col-12">
+            <app-is-loading [isFormStateEdit]="true"></app-is-loading>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer py-2">
+        <button
+          type="button"
+          class="btn me-auto"
+          (click)="cancel()"
+          [disabled]="isLoading"
+          data-bs-dismiss="modal"
+        >
+          <i class="far fa-window-close pe-1"></i>
+          Close
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+          <i
+            *ngIf="isLoading"
+            class="spinner-border spinner-border-sm me-1"
+          ></i>
+          <i
+            *ngIf="!isLoading && formState === 'EDIT'"
+            class="fas fa-edit pe-1"
+          ></i>
+          <i
+            *ngIf="!isLoading && formState !== 'EDIT'"
+            class="far fa-save pe-1"
+          ></i>
+          {{ formState === "EDIT" ? "Update" : "Save" }}
+        </button>
+        <button
+          *ngIf="formState === 'NEW'"
+          class="btn btn-vk"
+          type="button"
+          (click)="f.submitted = true; f.form.valid && saveAndAddMore()"
+          [disabled]="isLoading"
+        >
+          <i *ngIf="isLoading" class="spinner-border spinner-border-sm me-1"></i
+          ><i *ngIf="!isLoading" class="fas fa-folder-plus pe-1"></i>
+          Save & Add More
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
